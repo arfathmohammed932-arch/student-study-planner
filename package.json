@@ -10,7 +10,7 @@
     "dev:client": "npm --prefix client run dev",
     "test:server": "npm --prefix server test",
     "build:client": "npm --prefix client run build",
-    "build:render": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
+    "build:render": "npm --prefix server install --omit=dev && npm --prefix client install --include=dev && npm --prefix client run build",
     "start:render": "npm --prefix server start"
   }
 }
