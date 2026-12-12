@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow — BRALB507 Project Report</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #d1d5db;
+        font-family: 'Times New Roman', Times, Georgia, serif;
+        color: #000000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-toolbar {
+        max-width: 210mm;
+        margin: 0 auto 16px;
+        background: #175987;
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+      }
+      .print-btn {
+        background: #ffffff;
+        color: #175987;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 4px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        margin: 0 auto 20px;
+        background: #ffffff;
+        padding: 8mm;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .frame {
+        border: 3px solid #000000;
+        padding: 2px;
+        height: 100%;
+      }
+      .inner-frame {
+        border: 1px solid #000000;
+        height: 100%;
+        padding: 0 22px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      .college-banner {
+        display: flex;
+        align-items: stretch;
+        margin: 0 -22px 14px;
+        border-bottom: 1.5px solid #cbd5e1;
+      }
+      .college-left {
+        padding: 10px 18px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .atria-mark {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 900;
+        font-size: 11px;
+        color: #ffffff;
+        background: #8b1a1a;
+        padding: 4px 6px;
+        line-height: 1.1;
+        text-align: center;
+        border-radius: 2px;
+      }
+      .college-name {
+        color: #8b1a1a;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 800;
+        font-size: 15.5px;
+        letter-spacing: 0.3px;
+      }
+      .college-sub {
+        color: #7f1d1d;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .college-right {
+        width: 44%;
+        background: linear-gradient(118deg, transparent 22%, #175987 22.5%);
+      }
+      h1.cover-red {
+        color: #9e0b0f;
+        text-align: center;
+        font-size: 24px;
+        letter-spacing: 0.4px;
+        margin: 34px 0 26px;
+      }
+      h2.section-blue {
+        color: #1167b1;
+        font-size: 21px;
+        margin: 6px 0 10px;
+        font-weight: 700;
+      }
+      h3.sub-head {
+        color: #000000;
+        font-size: 14.5px;
+        margin: 11px 0 5px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 8px;
+        font-size: 13px;
+        line-height: 1.46;
+        text-align: justify;
+        color: #000000;
+      }
+      ul,
+      ol {
+        margin: 4px 0 9px;
+        padding-left: 22px;
+        font-size: 12.8px;
+        line-height: 1.42;
+        color: #000000;
+      }
+      li {
+        margin-bottom: 3px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 6px 0 10px;
+        font-size: 12px;
+        background: #ffffff;
+      }
+      th,
+      td {
+        border: 1px solid #000000;
+        padding: 5px 8px;
+        text-align: left;
+        vertical-align: top;
+        background: #ffffff;
+        color: #000000;
+      }
+      th {
+        font-weight: 700;
+      }
+      .cover-center {
+        text-align: center;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .cover-label {
+        font-size: 15px;
+        font-weight: 700;
+        margin: 12px 0 4px;
+        color: #000000;
+      }
+      .cover-blue {
+        color: #0e3a73;
+        font-size: 17px;
+        font-weight: 700;
+        margin: 2px 0 10px;
+      }
+      .cover-student {
+        display: flex;
+        justify-content: space-around;
+        font-weight: 700;
+        font-size: 15px;
+        margin: 14px 0 22px;
+        color: #000000;
+      }
+      .cover-dept {
+        color: #9e0b0f;
+        font-weight: 700;
+        font-size: 16px;
+        margin-top: 26px;
+      }
+      .arch-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 10px;
+        background: #f8fafc;
+        margin: 6px 0 10px;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 12px;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+        .print-toolbar {
+          display: none;
+        }
+        .page {
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-toolbar">
+      <span>
+        <strong>StudyFlow Project Report (BRALB507)</strong> &mdash; Mohammed Arfath (1AT24CS118), V SEM / CSE B
+      </span>
+      <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <!-- PAGE 1: COVER PAGE -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h1 class="cover-red">ACTIVITY-BASED ASSESSMENT</h1>
+
+          <div class="cover-center">
+            <div class="cover-label">Mini Project Title</div>
+            <div class="cover-blue" style="font-size: 20px">
+              StudyFlow &ndash; Smart Student Study Planner Management System
+            </div>
+
+            <div class="cover-label">Course / Subject</div>
+            <div class="cover-blue">React and Node JS Lab (BRALB507)</div>
+
+            <div class="cover-label" style="text-decoration: underline; color: #9e0b0f; margin-top: 24px">
+              Submitted by
+            </div>
+            <div class="cover-student">
+              <span>MOHAMMED ARFATH</span>
+              <span>1AT24CS118</span>
+            </div>
+
+            <div class="cover-label" style="margin-top: 8px">Semester/Section: V SEM / CSE B</div>
+
+            <div class="cover-label" style="margin-top: 26px">Under the Guidance of</div>
+            <div class="cover-label" style="margin-top: 2px">Prof. Pallavi U</div>
+
+            <div class="cover-dept">Department of Computer Science Engineering</div>
+            <div class="cover-dept" style="margin-top: 10px">AY : 2026-27</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PROBLEM STATEMENT & INTRODUCTION -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">Problem Statement</h2>
+          <p>Students managing semester coursework using manual or fragmented tools face several challenges:</p>
+          <ul>
+            <li>Lack of a centralized platform to coordinate daily study sessions, assignments, exams, and to-dos.</li>
+            <li>Difficulty tracking assignment status across pending, submitted, and completed stages.</li>
+            <li>Missed deadlines and poor exam preparation due to missing countdown visibility.</li>
+            <li>Time-consuming manual timetables on paper or disconnected spreadsheets.</li>
+            <li>No integrated subject progress analytics or built-in focus timer to measure study completion.</li>
+            <li>Lack of quick access to concept summaries, textbooks, and study guides inside the planner.</li>
+          </ul>
+          <p>
+            Therefore, a full-stack digital solution is required to make student study planning structured, measurable,
+            and convenient.
+          </p>
+
+          <h2 class="section-blue" style="margin-top: 18px">INTRODUCTION</h2>
+          <p>
+            In higher education, students simultaneously balance multiple subjects, weekly lab assignments, internal
+            assessments, semester examinations, and daily academic tasks. Relying on sticky notes, static calendars, or
+            scattered messaging apps makes it difficult to maintain a clear view of upcoming academic priorities.
+          </p>
+          <p>
+            Traditional planning approaches lack automation, filtering, status tracking, and cross-device accessibility.
+            Important submission deadlines or exam venue updates can easily be overlooked when schedules are not stored
+            in a unified database.
+          </p>
+          <p>
+            To overcome these limitations, <strong>StudyFlow &ndash; Student Study Planner</strong> is developed as a
+            full-stack MERN web application using <strong>React.js</strong>, <strong>Node.js</strong>,
+            <strong>Express.js</strong>, and <strong>MongoDB</strong>. Originally modeled from a relational
+            <code>student_study_planner</code> schema (<code>users</code>, <code>study_tasks</code>,
+            <code>assignments</code>, <code>exams</code>, and <code>todos</code>), the system migrates these entities
+            into secure, user-scoped MongoDB collections.
+          </p>
+          <p>
+            The application provides JWT-authenticated student accounts, an executive dashboard with subject completion
+            analytics and a Pomodoro focus timer, full CRUD management across all academic modules, a Learning Hub
+            integrated with Gemini AI / Wikipedia / Open Library / YouTube APIs, and a live System &amp; MongoDB
+            architecture monitor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: OBJECTIVES, SCOPE AND ADVANTAGES -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">OBJECTIVES, SCOPE AND ADVANTAGES</h2>
+          <h3 class="sub-head">OBJECTIVES</h3>
+          <p>
+            The main objective of StudyFlow is to build a secure, user-friendly full-stack web application that
+            centralizes academic planning and improves student productivity.
+          </p>
+          <ol>
+            <li>To provide a centralized MERN platform for managing daily study sessions, assignments, exams, and to-dos.</li>
+            <li>To implement secure student registration and login using JWT authentication and bcrypt password hashing.</li>
+            <li>To map structured relational tables into indexed MongoDB collections via Mongoose ODM.</li>
+            <li>To support full CRUD (Create, Read, Update, Delete) operations with strict user ownership isolation.</li>
+            <li>To display real-time KPIs, subject-wise completion progress bars, and exam countdown badges.</li>
+            <li>To integrate an interactive Pomodoro focus timer directly on the student dashboard.</li>
+            <li>To provide search and filtering by subject, date, status, and priority across modules.</li>
+            <li>To include a Learning Hub powered by AI Study Coach (Gemini API / built-in engine) and Open Library.</li>
+            <li>To expose live MongoDB collection telemetry and API documentation in a System &amp; DB view.</li>
+            <li>To ensure responsive usability across desktop, tablet, and mobile devices.</li>
+          </ol>
+
+          <h3 class="sub-head">Scope of the Project</h3>
+          <ul>
+            <li>Student account authentication and one-click sample semester data seeding.</li>
+            <li>Scheduling study sessions with subject, topic, date, start/end time validation, and notes.</li>
+            <li>Tracking assignments through <em>pending</em>, <em>submitted</em>, and <em>completed</em> states with overdue alerts.</li>
+            <li>Managing exam timetables with hall/venue details and automatic days-remaining countdowns.</li>
+            <li>Managing priority to-do lists (<em>low</em>, <em>medium</em>, <em>high</em>) with instant completion toggles.</li>
+            <li>Searching academic concepts, textbooks, flashcards, and video lectures in the Learning Hub.</li>
+          </ul>
+
+          <h3 class="sub-head">Advantages</h3>
+          <ul>
+            <li>Eliminates fragmented paper timetables and manual deadline tracking.</li>
+            <li>Provides real-time visibility into academic workload and subject progress.</li>
+            <li>Improves focus and exam readiness with built-in study guides and Pomodoro sessions.</li>
+            <li>Ensures data persistence and privacy using MongoDB and JWT authorization.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: EXISTING SYSTEM AND PROPOSED SYSTEM -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">Existing System and Proposed System</h2>
+          <h3 class="sub-head">Existing System</h3>
+          <p>
+            In the traditional workflow, students track their study plans using notebooks, printed timetables, phone
+            reminders, or disconnected to-do apps. Common practices include:
+          </p>
+          <ul>
+            <li>Writing daily study targets in physical notebooks or sticky notes.</li>
+            <li>Checking college circulars or chat groups repeatedly for exam dates and venues.</li>
+            <li>Managing assignment deadlines manually without structured status tracking.</li>
+            <li>Searching separate websites for reference textbooks, definitions, and study plans.</li>
+          </ul>
+
+          <h3 class="sub-head">Limitations of the Existing System</h3>
+          <ol>
+            <li>No centralized academic database across study sessions, assignments, exams, and to-dos.</li>
+            <li>High risk of missed submission deadlines and poor exam countdown visibility.</li>
+            <li>Difficult to filter tasks by subject, date, completion status, or priority.</li>
+            <li>No automated subject completion analytics or progress tracking.</li>
+            <li>No integration between learning resources and scheduled study sessions.</li>
+            <li>Manual updates are time-consuming and prone to loss across devices.</li>
+          </ol>
+
+          <h3 class="sub-head">Proposed System</h3>
+          <p>
+            <strong>StudyFlow</strong> introduces a unified MERN web application where students authenticate securely,
+            manage all four academic modules in one responsive workspace, track progress visually, and look up learning
+            resources via external APIs. The React frontend communicates over RESTful JSON endpoints with Node.js and
+            Express.js, backed by MongoDB.
+          </p>
+
+          <h3 class="sub-head">Comparison Between Existing and Proposed Systems</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Existing Manual Process</th>
+                <th>StudyFlow (Proposed MERN System)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Paper timetables and scattered notes</td>
+                <td>Centralized React web dashboard</td>
+              </tr>
+              <tr>
+                <td>Static unsearchable records</td>
+                <td>MongoDB NoSQL database with indexed queries</td>
+              </tr>
+              <tr>
+                <td>No deadline or exam countdown alerts</td>
+                <td>Automatic overdue badges &amp; exam countdowns</td>
+              </tr>
+              <tr>
+                <td>No subject completion tracking</td>
+                <td>Live subject progress bars &amp; KPI summary</td>
+              </tr>
+              <tr>
+                <td>Disconnected study tools</td>
+                <td>Integrated Pomodoro timer &amp; AI/API Learning Hub</td>
+              </tr>
+              <tr>
+                <td>Difficult edits and status updates</td>
+                <td>Instant status toggles, modals &amp; CRUD APIs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: TECHNOLOGIES USED -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">TECHNOLOGIES USED</h2>
+
+          <h3 class="sub-head">&rarr; Frontend Technologies</h3>
+          <p>
+            <strong>HTML5 &amp; CSS3:</strong> Structures semantic views and applies a clean Slate &amp; Teal
+            interface using CSS Grid, Flexbox, custom properties, and responsive media queries.
+          </p>
+          <p>
+            <strong>JavaScript (ES6+):</strong> Drives asynchronous API calls, form state validation, countdown
+            calculations, and interactive Pomodoro timer logic.
+          </p>
+          <p>
+            <strong>React.js (v18) &amp; Vite:</strong> Powers a modular single-page application using React Router,
+            Context API (<code>AuthContext</code>), reusable custom hooks (<code>useResource</code>), and Lucide icons.
+          </p>
+
+          <h3 class="sub-head">&rarr; Backend Technologies</h3>
+          <p>
+            <strong>Node.js:</strong> Executes server-side JavaScript asynchronously and manages environment configuration
+            via <code>dotenv</code>.
+          </p>
+          <p>
+            <strong>Express.js:</strong> Implements modular REST API routers, CORS handling, centralized error
+            middleware, and JWT authentication (<code>jsonwebtoken</code> + <code>bcryptjs</code>).
+          </p>
+
+          <h3 class="sub-head">&rarr; Database</h3>
+          <p>
+            <strong>MongoDB &amp; Mongoose ODM:</strong> Stores structured documents across <code>users</code>,
+            <code>studytasks</code>, <code>assignments</code>, <code>exams</code>, and <code>todos</code> collections
+            with schema validation and compound indexes (supporting local MongoDB and MongoDB Atlas).
+          </p>
+
+          <h3 class="sub-head">&rarr; Student Learning APIs</h3>
+          <p>
+            <strong>Google Gemini API, YouTube Data API v3, Wikipedia REST API, Open Library API &amp; Free Dictionary
+            API:</strong> Integrated via backend proxy routes in <code>learningRoutes.js</code> with built-in fallback
+            support so students can generate flashcards, study plans, textbook lists, and concept notes.
+          </p>
+
+          <h3 class="sub-head">&rarr; Development &amp; Deployment Tools</h3>
+          <ul>
+            <li>Visual Studio Code &ndash; Code editor and integrated terminal.</li>
+            <li>MongoDB Compass &amp; MongoDB Atlas &ndash; Database inspection and cloud hosting.</li>
+            <li>Node Test Runner &amp; Supertest &ndash; Automated API integration testing.</li>
+            <li>npm &ndash; Dependency and script management.</li>
+            <li>Vercel (Frontend) &amp; Render (Backend) &ndash; Cloud deployment configuration.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: SYSTEM REQUIREMENTS -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">SYSTEM REQUIREMENTS</h2>
+
+          <h3 class="sub-head">Hardware Requirements</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%">Component</th>
+                <th>Minimum Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Processor</td>
+                <td>Intel Core i3 or equivalent</td>
+              </tr>
+              <tr>
+                <td>RAM</td>
+                <td>4 GB (8 GB recommended for development)</td>
+              </tr>
+              <tr>
+                <td>Storage</td>
+                <td>10 GB available disk space</td>
+              </tr>
+              <tr>
+                <td>Display</td>
+                <td>Standard monitor (1280 &times; 720 or higher)</td>
+              </tr>
+              <tr>
+                <td>Internet</td>
+                <td>Active internet connection for Atlas &amp; Learning APIs</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="sub-head" style="margin-top: 20px">Software Requirements</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 34%">Software</th>
+                <th>Technology / Version</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Operating System</td>
+                <td>Windows 10/11 / Linux / macOS</td>
+              </tr>
+              <tr>
+                <td>Frontend Framework</td>
+                <td>React.js 18 + Vite 5 + React Router 6</td>
+              </tr>
+              <tr>
+                <td>Backend Runtime &amp; Server</td>
+                <td>Node.js (v18+) &amp; Express.js 4</td>
+              </tr>
+              <tr>
+                <td>Database</td>
+                <td>MongoDB (Local / MongoDB Atlas) + Mongoose 8</td>
+              </tr>
+              <tr>
+                <td>Authentication</td>
+                <td>JSON Web Tokens (JWT) &amp; bcryptjs</td>
+              </tr>
+              <tr>
+                <td>External Learning APIs</td>
+                <td>Gemini API, YouTube API v3, Wikipedia, Open Library, Dictionary</td>
+              </tr>
+              <tr>
+                <td>Code Editor</td>
+                <td>Visual Studio Code</td>
+              </tr>
+              <tr>
+                <td>Web Browser</td>
+                <td>Google Chrome / Microsoft Edge / Firefox</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: SYSTEM ARCHITECTURE -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">System Architecture</h2>
+          <p>StudyFlow follows a three-tier client-server REST architecture with external Learning API integration.</p>
+
+          <div class="arch-box">
+            <svg viewBox="0 0 680 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Arial, sans-serif">
+              <rect x="14" y="28" width="175" height="92" rx="10" fill="#175987" />
+              <text x="101" y="58" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">React.js Frontend</text>
+              <text x="101" y="78" text-anchor="middle" fill="#dbeafe" font-size="10.5">Dashboard, Planner, Exams</text>
+              <text x="101" y="94" text-anchor="middle" fill="#dbeafe" font-size="10.5">Learning Hub &amp; System View</text>
+
+              <line x1="189" y1="62" x2="245" y2="62" stroke="#000000" stroke-width="2" />
+              <polygon points="245,57 253,62 245,67" fill="#000000" />
+              <text x="220" y="54" text-anchor="middle" fill="#1e293b" font-size="9">HTTP + JWT</text>
+
+              <line x1="253" y1="88" x2="197" y2="88" stroke="#1167b1" stroke-width="2" />
+              <polygon points="197,83 189,88 197,93" fill="#1167b1" />
+              <text x="220" y="102" text-anchor="middle" fill="#1167b1" font-size="9">JSON Response</text>
+
+              <rect x="253" y="28" width="175" height="92" rx="10" fill="#0f766e" />
+              <text x="340" y="58" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">Node.js + Express</text>
+              <text x="340" y="78" text-anchor="middle" fill="#ccfbf1" font-size="10.5">Auth Middleware, Validation</text>
+              <text x="340" y="94" text-anchor="middle" fill="#ccfbf1" font-size="10.5">CRUD &amp; Learning API Routes</text>
+
+              <line x1="428" y1="62" x2="484" y2="62" stroke="#000000" stroke-width="2" />
+              <polygon points="484,57 492,62 484,67" fill="#000000" />
+              <text x="459" y="54" text-anchor="middle" fill="#1e293b" font-size="9">Mongoose</text>
+
+              <line x1="492" y1="88" x2="436" y2="88" stroke="#15803d" stroke-width="2" />
+              <polygon points="436,83 428,88 436,93" fill="#15803d" />
+              <text x="459" y="102" text-anchor="middle" fill="#15803d" font-size="9">Documents</text>
+
+              <rect x="492" y="28" width="174" height="92" rx="10" fill="#1e3a8a" />
+              <text x="579" y="58" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">MongoDB Database</text>
+              <text x="579" y="78" text-anchor="middle" fill="#dbeafe" font-size="10.5">users, studytasks, todos</text>
+              <text x="579" y="94" text-anchor="middle" fill="#dbeafe" font-size="10.5">assignments &amp; exams</text>
+
+              <line x1="340" y1="120" x2="340" y2="148" stroke="#175987" stroke-width="2" />
+              <polygon points="335,148 340,156 345,148" fill="#175987" />
+              <rect x="170" y="156" width="340" height="40" rx="8" fill="#eff6ff" stroke="#175987" />
+              <text x="340" y="174" text-anchor="middle" fill="#0e3a73" font-size="11" font-weight="bold">External Student Learning APIs</text>
+              <text x="340" y="189" text-anchor="middle" fill="#1e293b" font-size="9.5">Gemini AI &bull; YouTube Data v3 &bull; Wikipedia &bull; Open Library &bull; Dictionary</text>
+            </svg>
+          </div>
+
+          <p>The architecture consists of four primary layers:</p>
+          <ol>
+            <li><strong>User Interface (React.js):</strong> Renders interactive planner views, modals, analytics, and forms.</li>
+            <li><strong>Backend API Server (Node.js &amp; Express.js):</strong> Validates JWTs, enforces ownership, and routes requests.</li>
+            <li><strong>Database Layer (MongoDB + Mongoose):</strong> Persists user-scoped study data and enforces schema rules.</li>
+            <li><strong>Learning API Gateway:</strong> Proxies AI Tutor, textbook, dictionary, and video queries securely.</li>
+          </ol>
+
+          <h3 class="sub-head">Working Process</h3>
+          <ol>
+            <li>The student registers or signs in through the React authentication interface.</li>
+            <li>Express verifies credentials with <code>bcryptjs</code> and returns a signed JWT token.</li>
+            <li>Authenticated requests send the Bearer token to <code>/api/*</code> endpoints.</li>
+            <li>Express validates input payloads and queries MongoDB scoped by <code>req.user._id</code>.</li>
+            <li>Study tasks, assignments, exams, and to-dos are returned as JSON and rendered on the Dashboard.</li>
+            <li>Students can launch Pomodoro sessions or query the Learning Hub and save topics directly to MongoDB.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: MODULES OF THE PROJECT -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">Modules of the Project</h2>
+          <p>StudyFlow is organized into eight cohesive functional modules:</p>
+
+          <h3 class="sub-head">1. Authentication &amp; Sample Seeding Module</h3>
+          <p>Handles student sign-up, login, JWT verification, and one-click sample semester data generation.</p>
+
+          <h3 class="sub-head">2. Dashboard &amp; Focus Timer Module</h3>
+          <p>
+            Displays KPI cards, subject-wise completion progress bars, today&rsquo;s study schedule, upcoming
+            assignments, exam countdowns, active to-dos, and an interactive Pomodoro focus timer.
+          </p>
+
+          <h3 class="sub-head">3. Study Planner Module</h3>
+          <p>
+            Allows scheduling study sessions with subject, topic, date, validated start/end times, notes, status
+            toggles (<em>pending</em> / <em>completed</em>), and subject/date/status filters.
+          </p>
+
+          <h3 class="sub-head">4. Assignments Module</h3>
+          <p>
+            Manages coursework with subject, title, description, due date, overdue indicators, search filtering, and
+            status transitions (<em>pending</em> &rarr; <em>submitted</em> &rarr; <em>completed</em>).
+          </p>
+
+          <h3 class="sub-head">5. Exams Module</h3>
+          <p>
+            Tracks exam dates, start times, venues, and syllabus notes with automatic upcoming/past filtering and
+            days-remaining countdown badges.
+          </p>
+
+          <h3 class="sub-head">6. To-Do List Module</h3>
+          <p>
+            Provides a quick-add bar, priority levels (<em>low</em>, <em>medium</em>, <em>high</em>), optional due
+            dates, completion filters, and instant checkbox toggles.
+          </p>
+
+          <h3 class="sub-head">7. Learning Hub Module (AI &amp; Academic APIs)</h3>
+          <p>
+            Integrates an AI Study Coach &amp; Flashcard generator (<code>GEMINI_API_KEY</code> or built-in engine)
+            alongside Wikipedia summaries, Dictionary definitions, Open Library textbooks, and YouTube lectures.
+          </p>
+
+          <h3 class="sub-head">8. System &amp; MongoDB Monitor Module</h3>
+          <p>
+            Displays live MongoDB connection health, SQL-to-MongoDB collection counts, API integration readiness, and
+            REST endpoint documentation for live project evaluation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 9: DATABASE DESIGN AND IMPLEMENTATION -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">Database Design and Implementation</h2>
+          <h3 class="sub-head">Database Overview</h3>
+          <p>
+            MongoDB is used as the primary NoSQL database (<code>student_study_planner</code>). Each table from the
+            relational SQL schema is implemented as an indexed Mongoose model scoped by <code>userId</code>.
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Collection (SQL Table)</th>
+                <th>Key Fields &amp; Constraints</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>users</strong> (<code>users</code>)</td>
+                <td><code>_id</code>, <code>name</code> (max 100), <code>email</code> (unique, lowercase), <code>passwordHash</code>, <code>createdAt</code></td>
+              </tr>
+              <tr>
+                <td><strong>studytasks</strong> (<code>study_tasks</code>)</td>
+                <td><code>_id</code>, <code>userId</code> (ref User), <code>subject</code>, <code>topic</code>, <code>studyDate</code> (YYYY-MM-DD), <code>startTime</code>, <code>endTime</code>, <code>notes</code>, <code>status</code> (<code>pending | completed</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>assignments</strong> (<code>assignments</code>)</td>
+                <td><code>_id</code>, <code>userId</code> (ref User), <code>subject</code>, <code>title</code>, <code>description</code>, <code>dueDate</code>, <code>status</code> (<code>pending | submitted | completed</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>exams</strong> (<code>exams</code>)</td>
+                <td><code>_id</code>, <code>userId</code> (ref User), <code>subject</code>, <code>examDate</code>, <code>startTime</code>, <code>venue</code>, <code>notes</code></td>
+              </tr>
+              <tr>
+                <td><strong>todos</strong> (<code>todos</code>)</td>
+                <td><code>_id</code>, <code>userId</code> (ref User), <code>title</code>, <code>dueDate</code>, <code>priority</code> (<code>low | medium | high</code>), <code>isCompleted</code> (Boolean)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="sub-head">Backend Implementation &amp; Shared CRUD Factory</h3>
+          <p>
+            The Express backend uses a reusable <code>createResourceRouter</code> factory and <code>findOwnedDocument</code>
+            helper to guarantee uniform validation and user ownership enforcement across all resources:
+          </p>
+          <ul>
+            <li><strong>Create (<code>POST</code>):</strong> Validates fields, attaches <code>userId: req.user._id</code>, and inserts into MongoDB.</li>
+            <li><strong>Read (<code>GET</code>):</strong> Queries records owned by <code>req.user._id</code> with dynamic sorting and filters.</li>
+            <li><strong>Update (<code>PUT / PATCH</code>):</strong> Verifies document ownership before modifying fields or toggling status.</li>
+            <li><strong>Delete (<code>DELETE</code>):</strong> Confirms ownership and removes the document cleanly from MongoDB.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 10: USER INTERFACE AND RESPONSIVE DESIGN -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">User Interface and Responsive Design</h2>
+          <h3 class="sub-head">User Interface Design</h3>
+          <p>
+            StudyFlow features a clean, executive dashboard layout with clear navigation, high-contrast status cards,
+            progress indicators, accessible modals, and confirmation dialogs. Key UI components include:
+          </p>
+          <ul>
+            <li>Persistent sidebar navigation with live MongoDB status badge and student profile card.</li>
+            <li>Welcome summary banner, KPI grid, subject progress bars, and Pomodoro timer ring.</li>
+            <li>Filterable item lists, reusable form modals, and interactive flashcard reveal cards.</li>
+          </ul>
+
+          <h3 class="sub-head">Responsive Web Design</h3>
+          <ul>
+            <li><strong>Desktop:</strong> Fixed sidebar alongside multi-column stat grids and two-column dashboard cards.</li>
+            <li><strong>Tablet:</strong> Adaptive two-column stat cards and stacked analytics panels via CSS Grid.</li>
+            <li><strong>Mobile:</strong> Collapsible slide-over drawer with sticky mobile header and single-column forms.</li>
+          </ul>
+
+          <h3 class="sub-head">API Functionality</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>HTTP Method</th>
+                <th>Endpoint</th>
+                <th>Operation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>POST</td>
+                <td><code>/api/auth/register</code>, <code>/api/auth/login</code></td>
+                <td>Create student account or sign in with JWT</td>
+              </tr>
+              <tr>
+                <td>GET</td>
+                <td><code>/api/dashboard</code>, <code>/api/system/status</code></td>
+                <td>Fetch aggregated stats &amp; live MongoDB status</td>
+              </tr>
+              <tr>
+                <td>GET / POST</td>
+                <td><code>/api/study-tasks</code>, <code>/assignments</code>, <code>/exams</code>, <code>/todos</code></td>
+                <td>List filtered items or create new records</td>
+              </tr>
+              <tr>
+                <td>PUT / PATCH</td>
+                <td><code>/api/*/:id</code>, <code>/:id/status</code>, <code>/:id/toggle</code></td>
+                <td>Update item details or toggle completion status</td>
+              </tr>
+              <tr>
+                <td>DELETE</td>
+                <td><code>/api/*/:id</code></td>
+                <td>Remove a user-owned record from MongoDB</td>
+              </tr>
+              <tr>
+                <td>GET / POST</td>
+                <td><code>/api/learning/ai-coach</code>, <code>/concept</code>, <code>/books</code></td>
+                <td>Generate AI study guides &amp; fetch learning APIs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 11: TESTING AND RESULTS -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">Testing and Results</h2>
+          <h3 class="sub-head">Software Testing</h3>
+          <p>
+            End-to-end automated integration testing is implemented using Node&rsquo;s built-in test runner
+            (<code>node --test</code>), <code>supertest</code>, and <code>mongodb-memory-server</code>, alongside Vite
+            production bundle verification and live browser validation.
+          </p>
+
+          <h3 class="sub-head">Test Cases</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 38%">Test Case</th>
+                <th>Expected &amp; Verified Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Health check &amp; unauthenticated request</td>
+                <td>Returns 200 OK on <code>/api/health</code>; 401 on protected routes</td>
+              </tr>
+              <tr>
+                <td>Register new student &amp; duplicate email</td>
+                <td>Creates hashed user &amp; JWT (201); rejects duplicate email (409)</td>
+              </tr>
+              <tr>
+                <td>Login with valid vs invalid password</td>
+                <td>Issues JWT (200); rejects wrong password (401)</td>
+              </tr>
+              <tr>
+                <td>Study task invalid time range &amp; CRUD</td>
+                <td>Rejects <code>endTime &lt; startTime</code> (400); saves, updates, toggles &amp; deletes</td>
+              </tr>
+              <tr>
+                <td>Cross-user ownership isolation</td>
+                <td>Blocks another student from editing/deleting foreign records (404)</td>
+              </tr>
+              <tr>
+                <td>Assignments CRUD &amp; status transition</td>
+                <td>Creates, edits, filters &amp; transitions <code>pending &rarr; submitted</code></td>
+              </tr>
+              <tr>
+                <td>Exams CRUD &amp; countdown display</td>
+                <td>Stores date/time/venue and calculates remaining days</td>
+              </tr>
+              <tr>
+                <td>To-dos creation &amp; completion toggle</td>
+                <td>Creates priority task and toggles <code>isCompleted</code> in MongoDB</td>
+              </tr>
+              <tr>
+                <td>Dashboard &amp; System Status endpoints</td>
+                <td>Aggregates counts/subject breakdown; confirms MongoDB connected</td>
+              </tr>
+              <tr>
+                <td>Learning Hub AI Coach (3 modes)</td>
+                <td>Generates explain, flashcards &amp; 90-min study plan cleanly</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="sub-head">Results</h3>
+          <p>
+            All automated backend integration tests passed (5/5) with zero failures, and the React Vite production build
+            compiled cleanly into optimized static assets. Live browser testing confirmed smooth account creation, sample
+            data seeding, MongoDB persistence, and responsive layout across views.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 12: CONCLUSION, FUTURE ENHANCEMENTS AND REFERENCES -->
+    <section class="page">
+      <div class="frame">
+        <div class="inner-frame">
+          <div class="college-banner">
+            <div class="college-left">
+              <div class="atria-mark">ATRIA<br />ESTD.2000</div>
+              <div>
+                <div class="college-name">ATRIA INSTITUTE OF TECHNOLOGY</div>
+                <div class="college-sub">(AN AUTONOMOUS INSTITUTION) &bull; BENGALURU</div>
+              </div>
+            </div>
+            <div class="college-right"></div>
+          </div>
+
+          <h2 class="section-blue">Conclusion, Future Enhancements and References</h2>
+
+          <h3 class="sub-head">Conclusion</h3>
+          <p>
+            <strong>StudyFlow &ndash; Student Study Planner Management System</strong> successfully unifies daily study
+            scheduling, coursework assignment tracking, exam countdowns, priority to-do lists, and external learning
+            tools into a single responsive MERN stack web application. By converting a multi-table SQL design into
+            user-isolated MongoDB collections accessed via a RESTful Express API and React frontend, the project
+            demonstrates complete end-to-end full-stack engineering with security, validation, and testing.
+          </p>
+
+          <h3 class="sub-head">Future Enhancements</h3>
+          <ol>
+            <li><strong>Calendar Drag-and-Drop View:</strong> Weekly and monthly visual timetable with drag-to-reschedule.</li>
+            <li><strong>Email / Push Reminders:</strong> Automated alerts 24 hours before assignment deadlines and exams.</li>
+            <li><strong>Collaborative Study Groups:</strong> Shared study sessions and group assignment boards.</li>
+            <li><strong>Grade &amp; GPA Analytics:</strong> Track internal marks and semester GPA targets by subject.</li>
+            <li><strong>Offline PWA Support:</strong> Cache schedules for offline viewing on mobile devices.</li>
+            <li><strong>Cloud File Attachments:</strong> Attach PDF lecture notes or assignment drafts to tasks.</li>
+          </ol>
+
+          <h3 class="sub-head">References</h3>
+          <ol>
+            <li>React Documentation &ndash; <code>https://react.dev/</code></li>
+            <li>Node.js Documentation &ndash; <code>https://nodejs.org/docs/</code></li>
+            <li>Express.js Documentation &ndash; <code>https://expressjs.com/</code></li>
+            <li>MongoDB &amp; Mongoose Documentation &ndash; <code>https://www.mongodb.com/docs/</code></li>
+            <li>Google Gemini API Documentation &ndash; <code>https://ai.google.dev/</code></li>
+            <li>Open Library API &ndash; <code>https://openlibrary.org/developers/api</code></li>
+            <li>MDN Web Docs &ndash; <code>https://developer.mozilla.org/</code></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
